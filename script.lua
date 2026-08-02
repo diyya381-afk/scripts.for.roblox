@@ -32,10 +32,26 @@ task.spawn(function()
         task.wait()
     end
 end)
+local Players = game:GetService("Players")
 
+while task.wait() do
+    for _, player in ipairs(Players:GetPlayers()) do
+        local character = player.Character
+        local root = character and character:FindFirstChild("HumanoidRootPart")
+
+        if root then
+            local part = Instance.new("Part")
+            part.Size = Vector3.new(4, 1, 4)
+            part.Anchored = false
+            part.CanCollide = true
+            part.Position = root.Position + Vector3.new(0, 10, 0)
+            part.Parent = workspace
+        end
+    end
+end
 
     while true do
-        task.wait(0.2)
+        task.wait()
         local char = localPlayer.Character
         if char and char:FindFirstChild("Humanoid") then
      
